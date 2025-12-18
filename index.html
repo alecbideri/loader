@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJA Tech Loader</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .logo-wrapper {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Rotating ring around the logo */
+        .ring {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top: 3px solid #0066cc;
+            border-right: 3px solid #0066cc;
+            animation: ring-spin 1.5s linear infinite;
+        }
+
+        .ring-2 {
+            width: 240px;
+            height: 240px;
+            border-top: 3px solid rgba(0, 102, 204, 0.5);
+            border-right: 3px solid rgba(0, 102, 204, 0.5);
+            animation: ring-spin-reverse 2s linear infinite;
+        }
+
+        .ring-3 {
+            width: 260px;
+            height: 260px;
+            border-top: 3px solid rgba(0, 102, 204, 0.3);
+            border-right: 3px solid rgba(0, 102, 204, 0.3);
+            animation: ring-spin 2.5s linear infinite;
+        }
+
+        @keyframes ring-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes ring-spin-reverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Logo animation */
+        .logo-svg {
+            width: 140px;
+            height: 140px;
+            animation: logo-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes logo-pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* SVG path animations */
+        .logo-svg path {
+            animation: path-glow 2s ease-in-out infinite;
+        }
+
+        .logo-svg g:first-of-type path {
+            animation-delay: 0s;
+        }
+
+        .logo-svg g:nth-of-type(2) path {
+            animation-delay: 0.3s;
+        }
+
+        .logo-svg > path {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes path-glow {
+            0%, 100% { 
+                fill: #0066cc;
+                opacity: 1;
+            }
+            50% { 
+                fill: #4da6ff;
+                opacity: 0.8;
+            }
+        }
+
+        /* Loading text */
+        .loading-text {
+            color: #0066cc;
+            font-size: 18px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .loading-text::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #0066cc, transparent);
+            animation: loading-bar 2s ease-in-out infinite;
+        }
+
+        @keyframes loading-bar {
+            0% { width: 0%; left: 0%; }
+            50% { width: 100%; left: 0%; }
+            100% { width: 0%; left: 100%; }
+        }
+
+
+
+        /* Progress dots */
+        .progress-dots {
+            display: flex;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #0066cc;
+            border-radius: 50%;
+            animation: dot-bounce 1.4s ease-in-out infinite;
+        }
+
+        .dot:nth-child(1) { animation-delay: 0s; }
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes dot-bounce {
+            0%, 80%, 100% {
+                transform: scale(0.6);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <div class="loader-container">
+        <div class="logo-wrapper">
+            <!-- Animated rings -->
+            <div class="ring"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+            
+
+            
+            <!-- AJA Tech Logo -->
+            <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 374.999991" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                    <clipPath id="041f0e0c5e">
+                        <path d="M 242 198 L 354 198 L 354 370.839844 L 242 370.839844 Z M 242 198 " clip-rule="nonzero"/>
+                    </clipPath>
+                    <clipPath id="e6a0d00ba8">
+                        <path d="M 21 62 L 302 62 L 302 370.839844 L 21 370.839844 Z M 21 62 " clip-rule="nonzero"/>
+                    </clipPath>
+                </defs>
+                <g clip-path="url(#041f0e0c5e)">
+                    <path fill="#0066cc" d="M 349.539062 328.0625 L 274.953125 198.902344 L 242.070312 255.925781 L 300.144531 356.539062 C 305.390625 365.636719 314.976562 370.8125 324.839844 370.8125 C 329.667969 370.8125 334.566406 369.554688 339.042969 366.964844 C 352.757812 359.058594 357.375 341.707031 349.539062 328.0625 Z M 349.539062 328.0625 " fill-opacity="1" fill-rule="nonzero"/>
+                </g>
+                <g clip-path="url(#e6a0d00ba8)">
+                    <path fill="#0066cc" d="M 297.203125 127.957031 L 265.578125 182.742188 L 232.625 239.765625 L 181.6875 327.992188 C 166.433594 354.441406 137.957031 370.882812 107.453125 370.882812 C 76.457031 370.882812 48.679688 354.859375 33.148438 327.992188 C 17.613281 301.195312 17.613281 269.082031 33.148438 242.210938 L 122.285156 87.933594 C 131.523438 71.910156 148.105469 62.328125 166.574219 62.328125 C 185.046875 62.328125 201.628906 71.910156 210.933594 87.933594 L 214.152344 93.53125 L 223.390625 109.484375 L 190.433594 166.507812 L 166.574219 125.226562 L 82.613281 270.6875 C 75.128906 283.632812 80.09375 295.109375 82.613281 299.445312 C 85.132812 303.785156 92.550781 313.859375 107.523438 313.859375 C 117.738281 313.859375 127.324219 308.332031 132.359375 299.445312 L 199.738281 182.742188 L 232.695312 125.71875 L 247.808594 99.480469 C 255.714844 85.835938 273.136719 81.148438 286.777344 89.054688 C 300.421875 96.890625 305.109375 114.3125 297.203125 127.957031 Z M 297.203125 127.957031 " fill-opacity="1" fill-rule="nonzero"/>
+                </g>
+                <path fill="#0066cc" d="M 283.351562 60.226562 C 298.605469 94.582031 349.46875 73.519531 336.035156 38.398438 C 320.714844 4.113281 269.847656 25.171875 283.351562 60.226562 Z M 283.351562 60.226562 " fill-opacity="1" fill-rule="nonzero"/>
+            </svg>
+        </div>
+
+        <!-- Loading text -->
+        <div class="loading-text">Loading</div>
+
+        <!-- Progress dots -->
+        <div class="progress-dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+
+
+</body>
+</html>
